@@ -29,12 +29,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Accept Android SDK licenses
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          for sm in "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager; do
+            [ -x "$sm" ] && yes | "$sm" --licenses >/dev/null 2>&1 || true
+          done
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
